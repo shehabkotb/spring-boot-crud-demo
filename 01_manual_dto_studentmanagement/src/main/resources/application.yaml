@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: studentmanagement
+  datasource:
+    url: jdbc:h2:mem:studentmanagement
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: create
+  sql:
+    init:
+      mode: always
