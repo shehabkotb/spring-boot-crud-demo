@@ -1,0 +1,374 @@
+openapi: 3.0.3
+info:
+  title: Student Management API
+  description: Contract-first API demonstrating enrollment subresources and explicit expansion.
+  version: 2.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: Students
+  - name: Courses
+  - name: Enrollments
+paths:
+  /api/students:
+    get:
+      tags: [Students]
+      operationId: findAllStudents
+      responses:
+        '200':
+          description: All students
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Student'}}
+    post:
+      tags: [Students]
+      operationId: createStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Student_create'}
+      responses:
+        '201': {$ref: '#/components/responses/StudentResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+  /api/students/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/ResourceId'}
+    get:
+      tags: [Students]
+      operationId: findStudentById
+      responses:
+        '200': {$ref: '#/components/responses/StudentResponse'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Students]
+      operationId: replaceStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Student_create'}
+      responses:
+        '200': {$ref: '#/components/responses/StudentResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Students]
+      operationId: updateStudent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Student_update'}
+      responses:
+        '200': {$ref: '#/components/responses/StudentResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      tags: [Students]
+      operationId: deleteStudentById
+      responses:
+        '204': {description: Student deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/courses:
+    get:
+      tags: [Courses]
+      operationId: findAllCourses
+      responses:
+        '200':
+          description: All courses
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Course'}}
+    post:
+      tags: [Courses]
+      operationId: createCourse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Course_create'}
+      responses:
+        '201': {$ref: '#/components/responses/CourseResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+  /api/courses/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/ResourceId'}
+    get:
+      tags: [Courses]
+      operationId: findCourseById
+      responses:
+        '200': {$ref: '#/components/responses/CourseResponse'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Courses]
+      operationId: replaceCourse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Course_create'}
+      responses:
+        '200': {$ref: '#/components/responses/CourseResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Courses]
+      operationId: updateCourse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Course_update'}
+      responses:
+        '200': {$ref: '#/components/responses/CourseResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      tags: [Courses]
+      operationId: deleteCourseById
+      responses:
+        '204': {description: Course deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/enrollments:
+    get:
+      tags: [Enrollments]
+      operationId: findAllEnrollments
+      parameters:
+        - {$ref: '#/components/parameters/EnrollmentExpand'}
+      responses:
+        '200':
+          description: Compact enrollments unless related resources are explicitly expanded
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Enrollment'}}
+              examples:
+                compact: {$ref: '#/components/examples/CompactEnrollmentList'}
+                expanded: {$ref: '#/components/examples/ExpandedEnrollmentList'}
+        '400': {$ref: '#/components/responses/InvalidExpansion'}
+    post:
+      tags: [Enrollments]
+      operationId: createEnrollment
+      parameters:
+        - {$ref: '#/components/parameters/EnrollmentExpand'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Enrollment_create'}
+      responses:
+        '201': {$ref: '#/components/responses/EnrollmentResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/enrollments/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/ResourceId'}
+    get:
+      tags: [Enrollments]
+      operationId: findEnrollmentById
+      responses:
+        '200':
+          description: Enrollment with student and course expanded
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Enrollment'}
+              examples:
+                expanded: {$ref: '#/components/examples/ExpandedEnrollment'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Enrollments]
+      operationId: updateEnrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Enrollment_update'}
+      responses:
+        '200': {$ref: '#/components/responses/EnrollmentResponse'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      tags: [Enrollments]
+      operationId: deleteEnrollmentById
+      responses:
+        '204': {description: Enrollment deleted}
+        '404': {$ref: '#/components/responses/NotFound'}
+components:
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      description: Resource identifier
+      schema: {type: integer, format: int64, example: 1}
+    EnrollmentExpand:
+      name: expand
+      in: query
+      required: false
+      description: Related resources to include in full; omit for compact references.
+      style: form
+      explode: false
+      schema:
+        type: array
+        uniqueItems: true
+        items: {$ref: '#/components/schemas/EnrollmentExpansion'}
+  responses:
+    StudentResponse:
+      description: Student response
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Student'}
+    CourseResponse:
+      description: Course response
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Course'}
+    EnrollmentResponse:
+      description: Compact or explicitly expanded enrollment
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Enrollment'}
+          examples:
+            compact: {$ref: '#/components/examples/CompactEnrollment'}
+            expanded: {$ref: '#/components/examples/ExpandedEnrollment'}
+    BadRequest:
+      description: Request body or query parameter is invalid
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    InvalidExpansion:
+      description: An expand value is not student or course
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+          example:
+            timestamp: '2026-08-11T12:00:00+02:00'
+            status: 400
+            error: Bad Request
+            message: Invalid expansion value
+            path: /api/enrollments
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+  examples:
+    CompactEnrollment:
+      value:
+        id: 1
+        student: {id: 1, href: /api/students/1}
+        course: {id: 1, href: /api/courses/1}
+        enrolledAt: '2026-08-01T09:00:00+02:00'
+        status: ENROLLED
+    ExpandedEnrollment:
+      value:
+        id: 1
+        student: {id: 1, href: /api/students/1, firstName: Mariam, lastName: Hassan, email: mariam.hassan@example.com, dateOfBirth: '2001-04-12', active: true}
+        course: {id: 1, href: /api/courses/1, code: JAVA-101, title: Java Fundamentals, description: Introduction to Java, credits: 3, fee: 1200.00, level: BEGINNER, published: true}
+        enrolledAt: '2026-08-01T09:00:00+02:00'
+        status: ENROLLED
+    CompactEnrollmentList:
+      value:
+        - {id: 1, student: {id: 1, href: /api/students/1}, course: {id: 1, href: /api/courses/1}, enrolledAt: '2026-08-01T09:00:00+02:00', status: ENROLLED}
+    ExpandedEnrollmentList:
+      value:
+        - {id: 1, student: {id: 1, href: /api/students/1, firstName: Mariam}, course: {id: 1, href: /api/courses/1, code: JAVA-101}, enrolledAt: '2026-08-01T09:00:00+02:00', status: ENROLLED}
+  schemas:
+    Student:
+      type: object
+      properties:
+        id: {type: integer, format: int64, readOnly: true, example: 1}
+        firstName: {type: string, minLength: 1, example: Alice}
+        lastName: {type: string, minLength: 1, example: Johnson}
+        email: {type: string, format: email, minLength: 1, example: alice.johnson@example.com}
+        dateOfBirth: {type: string, format: date, example: '2001-05-14'}
+        active: {type: boolean, example: true}
+    Student_create:
+      allOf:
+        - {$ref: '#/components/schemas/Student'}
+        - type: object
+          required: [firstName, lastName, email, dateOfBirth, active]
+    Student_update:
+      allOf:
+        - {$ref: '#/components/schemas/Student'}
+    Course:
+      type: object
+      properties:
+        id: {type: integer, format: int64, readOnly: true, example: 1}
+        code: {type: string, minLength: 1, example: CS101}
+        title: {type: string, minLength: 1, example: Introduction to Programming}
+        description: {type: string, example: Learn programming fundamentals using Java.}
+        credits: {type: integer, format: int32, minimum: 1, example: 3}
+        fee: {type: number, minimum: 0, exclusiveMinimum: true, example: 149.99}
+        level: {$ref: '#/components/schemas/CourseLevel'}
+        published: {type: boolean, example: true}
+    Course_create:
+      allOf:
+        - {$ref: '#/components/schemas/Course'}
+        - type: object
+          required: [code, title, credits, fee, level, published]
+    Course_update:
+      allOf:
+        - {$ref: '#/components/schemas/Course'}
+    CourseLevel:
+      type: string
+      enum: [BEGINNER, INTERMEDIATE, ADVANCED]
+    StudentRefOrValue:
+      allOf:
+        - {$ref: '#/components/schemas/Student'}
+        - type: object
+          required: [id, href]
+          properties:
+            href:
+              type: string
+              format: uri
+              description: Link to /api/students/{id}
+              example: /api/students/1
+    CourseRefOrValue:
+      allOf:
+        - {$ref: '#/components/schemas/Course'}
+        - type: object
+          required: [id, href]
+          properties:
+            href:
+              type: string
+              format: uri
+              description: Link to /api/courses/{id}
+              example: /api/courses/1
+    Enrollment:
+      type: object
+      required: [id, student, course, enrolledAt, status]
+      properties:
+        id: {type: integer, format: int64, readOnly: true, example: 1}
+        student: {$ref: '#/components/schemas/StudentRefOrValue'}
+        course: {$ref: '#/components/schemas/CourseRefOrValue'}
+        enrolledAt: {type: string, format: date-time, example: '2026-08-01T09:00:00+02:00'}
+        status: {$ref: '#/components/schemas/EnrollmentStatus'}
+    Enrollment_create:
+      type: object
+      required: [studentId, courseId, enrolledAt, status]
+      properties:
+        studentId: {type: integer, format: int64, minimum: 1, example: 1}
+        courseId: {type: integer, format: int64, minimum: 1, example: 1}
+        enrolledAt: {type: string, format: date-time, example: '2026-08-01T09:00:00+02:00'}
+        status: {$ref: '#/components/schemas/EnrollmentStatus'}
+    Enrollment_update:
+      type: object
+      required: [status]
+      properties:
+        status: {$ref: '#/components/schemas/EnrollmentStatus'}
+    EnrollmentStatus:
+      type: string
+      enum: [ENROLLED, COMPLETED, CANCELLED]
+    EnrollmentExpansion:
+      type: string
+      enum: [student, course]
+    ApiError:
+      type: object
+      required: [timestamp, status, error, message, path]
+      properties:
+        timestamp: {type: string, format: date-time}
+        status: {type: integer, format: int32}
+        error: {type: string}
+        message: {type: string}
+        path: {type: string}

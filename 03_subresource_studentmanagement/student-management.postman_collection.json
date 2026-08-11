@@ -1,0 +1,77 @@
+{
+  "info": {
+    "name": "Student Management - Enrollment Subresources",
+    "description": "Contract-first Phase 2 collection. Enrollment responses are compact unless student and/or course is requested with expand.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"}
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {"name": "List students", "request": {"method": "GET", "url": "{{baseUrl}}/api/students"}},
+        {"name": "Get student", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/students/:studentId", "host": ["{{baseUrl}}"], "path": ["api", "students", ":studentId"], "variable": [{"key": "studentId", "value": "1"}]}}},
+        {"name": "Create student", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"firstName\": \"Salma\",\n  \"lastName\": \"Adel\",\n  \"email\": \"salma.adel@example.com\",\n  \"dateOfBirth\": \"2002-06-17\",\n  \"active\": true\n}"}, "url": "{{baseUrl}}/api/students", "description": "Uses Student_create; id is response-only."}},
+        {"name": "Replace student", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"firstName\": \"Mariam\",\n  \"lastName\": \"Hassan\",\n  \"email\": \"mariam.hassan@example.com\",\n  \"dateOfBirth\": \"2001-04-12\",\n  \"active\": true\n}"}, "url": {"raw": "{{baseUrl}}/api/students/:studentId", "host": ["{{baseUrl}}"], "path": ["api", "students", ":studentId"], "variable": [{"key": "studentId", "value": "1"}]}, "description": "Full replacement uses Student_create."}},
+        {"name": "Patch student", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"active\": false\n}"}, "url": {"raw": "{{baseUrl}}/api/students/:studentId", "host": ["{{baseUrl}}"], "path": ["api", "students", ":studentId"], "variable": [{"key": "studentId", "value": "1"}]}, "description": "Partial update uses Student_update."}},
+        {"name": "Delete student", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/api/students/:studentId", "host": ["{{baseUrl}}"], "path": ["api", "students", ":studentId"], "variable": [{"key": "studentId", "value": "3"}]}}}
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {"name": "List courses", "request": {"method": "GET", "url": "{{baseUrl}}/api/courses"}},
+        {"name": "Get course", "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/courses/:courseId", "host": ["{{baseUrl}}"], "path": ["api", "courses", ":courseId"], "variable": [{"key": "courseId", "value": "1"}]}}},
+        {"name": "Create course", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"code\": \"WEB-301\",\n  \"title\": \"Web APIs\",\n  \"description\": \"API design\",\n  \"credits\": 3,\n  \"fee\": 1400.00,\n  \"level\": \"ADVANCED\",\n  \"published\": true\n}"}, "url": "{{baseUrl}}/api/courses", "description": "Uses Course_create; id is response-only."}},
+        {"name": "Replace course", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"code\": \"JAVA-101\",\n  \"title\": \"Java Fundamentals\",\n  \"description\": \"Java and OOP\",\n  \"credits\": 3,\n  \"fee\": 1200.00,\n  \"level\": \"BEGINNER\",\n  \"published\": true\n}"}, "url": {"raw": "{{baseUrl}}/api/courses/:courseId", "host": ["{{baseUrl}}"], "path": ["api", "courses", ":courseId"], "variable": [{"key": "courseId", "value": "1"}]}, "description": "Full replacement uses Course_create."}},
+        {"name": "Patch course", "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"published\": false\n}"}, "url": {"raw": "{{baseUrl}}/api/courses/:courseId", "host": ["{{baseUrl}}"], "path": ["api", "courses", ":courseId"], "variable": [{"key": "courseId", "value": "1"}]}, "description": "Partial update uses Course_update."}},
+        {"name": "Delete course", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/api/courses/:courseId", "host": ["{{baseUrl}}"], "path": ["api", "courses", ":courseId"], "variable": [{"key": "courseId", "value": "3"}]}}}
+      ]
+    },
+    {
+      "name": "Enrollments",
+      "item": [
+        {
+          "name": "List enrollments - compact",
+          "request": {"method": "GET", "url": "{{baseUrl}}/api/enrollments", "description": "No expand parameter: student and course contain only id and href."},
+          "response": [{"name": "Compact response", "originalRequest": {"method": "GET", "url": "{{baseUrl}}/api/enrollments"}, "status": "OK", "code": 200, "header": [{"key": "Content-Type", "value": "application/json"}], "body": "[{\"id\":1,\"student\":{\"id\":1,\"href\":\"/api/students/1\"},\"course\":{\"id\":1,\"href\":\"/api/courses/1\"},\"enrolledAt\":\"2026-08-01T09:00:00+02:00\",\"status\":\"ENROLLED\"}]"}]
+        },
+        {
+          "name": "Get enrollment - expanded by default",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/enrollments/:enrollmentId", "host": ["{{baseUrl}}"], "path": ["api", "enrollments", ":enrollmentId"], "variable": [{"key": "enrollmentId", "value": "1"}]}, "description": "Returns both StudentRefOrValue and CourseRefOrValue fully expanded. This endpoint has no expand query parameter."},
+          "response": [{"name": "Expanded enrollment", "originalRequest": {"method": "GET", "url": "{{baseUrl}}/api/enrollments/1"}, "status": "OK", "code": 200, "header": [{"key": "Content-Type", "value": "application/json"}], "body": "{\"id\":1,\"student\":{\"id\":1,\"firstName\":\"Mariam\",\"lastName\":\"Hassan\",\"email\":\"mariam.hassan@example.com\",\"dateOfBirth\":\"2001-04-12\",\"active\":true,\"href\":\"/api/students/1\"},\"course\":{\"id\":1,\"code\":\"JAVA-101\",\"title\":\"Java Fundamentals\",\"description\":\"Introduction to Java and object-oriented programming\",\"credits\":3,\"fee\":1200.00,\"level\":\"BEGINNER\",\"published\":true,\"href\":\"/api/courses/1\"},\"enrolledAt\":\"2026-08-01T09:00:00+02:00\",\"status\":\"ENROLLED\"}"}]
+        },
+        {
+          "name": "Create enrollment",
+          "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"studentId\": 2,\n  \"courseId\": 3,\n  \"enrolledAt\": \"2026-08-11T12:00:00+02:00\",\n  \"status\": \"ENROLLED\"\n}"}, "url": "{{baseUrl}}/api/enrollments", "description": "Enrollment_create accepts scalar relationship IDs; the response contains linked objects."}
+        },
+        {
+          "name": "Update enrollment status",
+          "request": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"status\": \"COMPLETED\"\n}"}, "url": {"raw": "{{baseUrl}}/api/enrollments/:enrollmentId", "host": ["{{baseUrl}}"], "path": ["api", "enrollments", ":enrollmentId"], "variable": [{"key": "enrollmentId", "value": "1"}]}, "description": "Enrollment_update contains only the required status property. There is no expand query parameter; the response always contains compact student and course references."},
+          "response": [{"name": "Compact updated enrollment", "originalRequest": {"method": "PATCH", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"status\": \"COMPLETED\"\n}"}, "url": "{{baseUrl}}/api/enrollments/1"}, "status": "OK", "code": 200, "header": [{"key": "Content-Type", "value": "application/json"}], "body": "{\"id\":1,\"student\":{\"id\":1,\"href\":\"/api/students/1\"},\"course\":{\"id\":1,\"href\":\"/api/courses/1\"},\"enrolledAt\":\"2026-08-01T09:00:00+02:00\",\"status\":\"COMPLETED\"}"}]
+        },
+        {"name": "Delete enrollment", "request": {"method": "DELETE", "url": {"raw": "{{baseUrl}}/api/enrollments/:enrollmentId", "host": ["{{baseUrl}}"], "path": ["api", "enrollments", ":enrollmentId"], "variable": [{"key": "enrollmentId", "value": "3"}]}}},
+        {
+          "name": "Expand student",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/enrollments?expand=student", "host": ["{{baseUrl}}"], "path": ["api", "enrollments"], "query": [{"key": "expand", "value": "student"}]}, "description": "StudentRefOrValue includes all student fields; course remains compact."}
+        },
+        {
+          "name": "Expand course",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/enrollments?expand=course", "host": ["{{baseUrl}}"], "path": ["api", "enrollments"], "query": [{"key": "expand", "value": "course"}]}, "description": "CourseRefOrValue includes all course fields; student remains compact."}
+        },
+        {
+          "name": "Expand student and course",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/enrollments?expand=student,course", "host": ["{{baseUrl}}"], "path": ["api", "enrollments"], "query": [{"key": "expand", "value": "student,course"}]}, "description": "Both linked values are fully expanded without recursive enrollment collections."},
+          "response": [{"name": "Expanded response", "originalRequest": {"method": "GET", "url": "{{baseUrl}}/api/enrollments?expand=student,course"}, "status": "OK", "code": 200, "header": [{"key": "Content-Type", "value": "application/json"}], "body": "[{\"id\":1,\"student\":{\"id\":1,\"firstName\":\"Mariam\",\"lastName\":\"Hassan\",\"email\":\"mariam.hassan@example.com\",\"dateOfBirth\":\"2001-04-12\",\"active\":true,\"href\":\"/api/students/1\"},\"course\":{\"id\":1,\"code\":\"JAVA-101\",\"title\":\"Java Fundamentals\",\"description\":\"Introduction to Java and object-oriented programming\",\"credits\":3,\"fee\":1200.00,\"level\":\"BEGINNER\",\"published\":true,\"href\":\"/api/courses/1\"},\"enrolledAt\":\"2026-08-01T09:00:00+02:00\",\"status\":\"ENROLLED\"}]"}]
+        },
+        {
+          "name": "Invalid expansion",
+          "request": {"method": "GET", "url": {"raw": "{{baseUrl}}/api/enrollments?expand=grades", "host": ["{{baseUrl}}"], "path": ["api", "enrollments"], "query": [{"key": "expand", "value": "grades"}]}, "description": "Demonstrates the contract-defined 400 response for an invalid expand value."},
+          "response": [{"name": "Bad Request", "originalRequest": {"method": "GET", "url": "{{baseUrl}}/api/enrollments?expand=grades"}, "status": "Bad Request", "code": 400, "header": [{"key": "Content-Type", "value": "application/json"}], "body": "{\"timestamp\":\"2026-08-11T12:00:00+02:00\",\"status\":400,\"error\":\"Bad Request\",\"message\":\"Invalid value for query parameter 'expand'\",\"path\":\"/api/enrollments\"}"}]
+        }
+      ]
+    }
+  ]
+}
